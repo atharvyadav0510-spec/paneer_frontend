@@ -1,0 +1,309 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 243, 234, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar__bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  height: var(--nav-h);
+}
+.navbar__logo {
+  justify-self: center;
+  display: block;
+}
+.navbar__logo img {
+  width: auto;
+  height: 46px;
+}
+.navbar__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--brown);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+}
+.navbar__badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+  background: var(--saffron);
+  border-radius: 999px;
+}
+.navbar__links,
+.navbar__account,
+.navbar__cta {
+  display: none;
+}
+.navbar__actions {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.navbar__text {
+  white-space: nowrap;
+}
+
+/* mobile dropdown */
+.navbar__backdrop {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  z-index: -1;
+  background: rgba(40, 20, 12, 0.4);
+  backdrop-filter: blur(2px);
+}
+.navbar__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  gap: 0.8rem;
+  max-height: calc(100dvh - var(--nav-h) - 1rem);
+  padding: 0.7rem;
+  overflow-y: auto;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 20px 44px rgba(81, 44, 32, 0.22);
+}
+.navbar__panel-list {
+  display: grid;
+  gap: 0.2rem;
+}
+.navbar__panel-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--brown);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.navbar__panel-link:hover,
+.navbar__panel-link:focus-visible {
+  background: rgba(232, 117, 24, 0.08);
+}
+.navbar__panel-link.is-active {
+  font-weight: 600;
+  color: var(--deep-orange);
+  background: rgba(232, 117, 24, 0.12);
+}
+.navbar__panel-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  color: var(--deep-orange);
+  background: rgba(232, 117, 24, 0.12);
+  border-radius: 10px;
+}
+.navbar__panel-chev {
+  margin-left: auto;
+  color: var(--brown-soft);
+  opacity: 0.6;
+}
+.navbar__panel-cta {
+  justify-content: center;
+}
+.navbar__panel-account {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.navbar__panel-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.navbar__panel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.navbar__panel-chip {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brown);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.navbar__panel-chip:hover,
+.navbar__panel-chip:focus-visible {
+  border-color: var(--saffron);
+}
+.navbar__panel-chip--out {
+  color: var(--danger);
+}
+
+/* tablets: hamburger + order button + cart */
+@media (min-width: 600px) {
+  .navbar__cta {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+  .navbar__panel {
+    left: auto;
+    width: 380px;
+    right: 1rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .navbar__bar {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .navbar__menu,
+  .navbar__panel,
+  .navbar__backdrop {
+    display: none;
+  }
+  .navbar__logo img {
+    height: 56px;
+  }
+  .navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+  .navbar__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    border-radius: 999px;
+    font-weight: 500;
+    color: var(--brown);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .navbar__link::after {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0;
+    height: 2px;
+    background: var(--saffron);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  .navbar__link:hover::after,
+  .navbar__link.is-active::after {
+    transform: scaleX(1);
+  }
+  .navbar__link.is-active {
+    color: var(--deep-orange);
+  }
+  .navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .navbar__account,
+  .navbar__cta {
+    display: inline-flex;
+  }
+  .navbar__cart {
+    grid-column: auto;
+  }
+}
+
+/* logged-in profile chip */
+.navbar__profile {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.2rem 0.8rem 0.2rem 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.navbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-family: var(--font-display);
+  color: var(--white);
+  background: var(--gradient-orange);
+  border-radius: 50%;
+}
+@media (min-width: 1100px) {
+  .navbar__profile {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1100px) {
+  .navbar__bar { gap: 1rem; }
+  .navbar__logo { flex-shrink: 0; }
+  .navbar__cta { white-space: nowrap; }
+  .navbar__profile-name { max-width: 9ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .navbar__link:not(.is-active):hover { background: rgba(232, 117, 24, 0.07); }
+}
+/* narrower desktops: icon-only account link keeps everything on one line */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .navbar__account .navbar__text { display: none; }
+  .navbar__link { font-size: 0.92rem; padding-inline: 0.45rem; }
+  .navbar__links { gap: 0.1rem; }
+}

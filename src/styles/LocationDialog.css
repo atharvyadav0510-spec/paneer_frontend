@@ -1,0 +1,31 @@
+.locdlg {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1rem;
+  background: rgba(40, 20, 12, 0.5); backdrop-filter: blur(3px);
+  animation: locdlg-fade 0.2s ease-out;
+}
+.locdlg__box {
+  position: relative; display: grid; gap: 0.8rem; justify-items: center; width: min(100%, 400px); padding: 1.6rem 1.3rem 1.3rem;
+  text-align: center; color: #512c20; background: #fffaf2; border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3); animation: locdlg-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.locdlg__box h2 { margin: 0; font-family: inherit; font-size: 1.25rem; font-weight: 700; color: #512c20; }
+.locdlg__box p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #6b5348; }
+.locdlg__close { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; place-items: center; width: 44px; height: 44px; color: #6b5348; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.locdlg__icon { display: grid; place-items: center; width: 64px; height: 64px; color: #d9560b; background: #fdeedd; border-radius: 50%; }
+.locdlg__icon--ask { animation: locdlg-pulse 2s ease-in-out infinite; }
+.locdlg__icon--denied, .locdlg__icon--error, .locdlg__icon--insecure, .locdlg__icon--unsupported { color: #b3261e; background: #fde4e2; }
+.locdlg__note { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem !important; }
+.locdlg__steps { display: grid; gap: 0.4rem; width: 100%; padding: 0.8rem 1rem 0.8rem 2rem; margin: 0; text-align: left; font-size: 0.92rem; color: #512c20; background: #fff; border: 1px solid #eadfce; border-radius: 12px; }
+.locdlg__actions { display: grid; gap: 0.5rem; width: 100%; margin-top: 0.3rem; }
+.locdlg__btn {
+  min-height: 48px; padding: 0 1rem; font: inherit; font-weight: 600; color: #512c20; background: #fff;
+  border: 1px solid #eadfce; border-radius: 999px; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.locdlg__btn:hover:not(:disabled) { transform: translateY(-1px); }
+.locdlg__btn:focus-visible, .locdlg__close:focus-visible { outline: 3px solid #1f2933; outline-offset: 2px; }
+.locdlg__btn:disabled { opacity: 0.6; cursor: wait; }
+.locdlg__btn--primary { color: #fff; background: linear-gradient(135deg, #f08a2e, #d9560b); border-color: transparent; box-shadow: 0 8px 18px rgba(217, 86, 11, 0.3); }
+@keyframes locdlg-fade { from { opacity: 0; } }
+@keyframes locdlg-pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+@keyframes locdlg-pulse { 50% { box-shadow: 0 0 0 10px rgba(217, 86, 11, 0.12); } }
+@media (prefers-reduced-motion: reduce) { .locdlg, .locdlg__box, .locdlg__icon--ask { animation: none; } }
