@@ -12,6 +12,8 @@ import BrushStroke, { InkDrops } from '../components/BrushStroke';
 import { WhatsAppIcon } from '../components/WhatsAppButton';
 import Button, { Loader } from '../components/Button';
 import ProductCard from '../components/ProductCard';
+import PaneerProcess3D from '../components/PaneerProcess3D';
+
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { formatPrice, formatWeight, maxQuantity, type Product } from '../models/ProductModel';
@@ -196,6 +198,9 @@ export default function Home() {
           ))}
         </motion.ul>
       </section>
+
+      {/* ====================================================== PANEER PROCESS */}
+      <PaneerProcess3D />
 
       {/* ============================================================ PRODUCT */}
       <ScrollSection id="product" className="product">
